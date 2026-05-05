@@ -62,6 +62,7 @@ export type {
   ListProjectResourcesResponse,
 } from "./project";
 export type { PinnedItem, PinnedItemType, CreatePinRequest, ReorderPinsRequest } from "./pin";
+export type { WikiPage, CreateWikiPageRequest, UpdateWikiPageRequest, ListWikiPagesResponse } from "./wiki";
 export type {
   Autopilot,
   AutopilotStatus,

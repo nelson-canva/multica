@@ -31,6 +31,7 @@ import {
   FolderKanban,
   X,
   Zap,
+  BookOpen,
 } from "lucide-react";
 import { WorkspaceAvatar } from "../workspace/workspace-avatar";
 import { ActorAvatar } from "@multica/ui/components/common/actor-avatar";
@@ -105,6 +106,7 @@ type NavKey =
   | "projects"
   | "autopilots"
   | "agents"
+  | "wiki"
   | "runtimes"
   | "skills"
   | "settings";
@@ -117,6 +119,7 @@ const personalNav: { key: NavKey; label: string; icon: typeof Inbox }[] = [
 const workspaceNav: { key: NavKey; label: string; icon: typeof Inbox }[] = [
   { key: "issues", label: "Issues", icon: ListTodo },
   { key: "projects", label: "Projects", icon: FolderKanban },
+  { key: "wiki", label: "Wiki", icon: BookOpen },
   { key: "autopilots", label: "Autopilot", icon: Zap },
   { key: "agents", label: "Agents", icon: Bot },
 ];

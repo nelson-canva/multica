@@ -81,6 +81,7 @@ import type {
   NotificationPreferenceResponse,
   NotificationPreferences,
 } from "../types";
+import type { WikiPage, CreateWikiPageRequest, UpdateWikiPageRequest, ListWikiPagesResponse } from "../types/wiki";
 import type { OnboardingCompletionPath } from "../onboarding/types";
 import { type Logger, noopLogger } from "../logger";
 import { createRequestId } from "../utils";
@@ -1226,5 +1227,26 @@ export class ApiClient {
 
   async deleteAutopilotTrigger(autopilotId: string, triggerId: string): Promise<void> {
     await this.fetch(`/api/autopilots/${autopilotId}/triggers/${triggerId}`, { method: "DELETE" });
+  }
+
+  // Wiki
+  async listWikiPages(): Promise<ListWikiPagesResponse> {
+    return this.fetch("/api/wiki");
+  }
+
+  async getWikiPage(id: string): Promise<WikiPage> {
+    return this.fetch(`/api/wiki/${id}`);
+  }
+
+  async createWikiPage(data: CreateWikiPageRequest): Promise<WikiPage> {
+    return this.fetch("/api/wiki", { method: "POST", body: JSON.stringify(data) });
+  }
+
+  async updateWikiPage(id: string, data: UpdateWikiPageRequest): Promise<WikiPage> {
+    return this.fetch(`/api/wiki/${id}`, { method: "PUT", body: JSON.stringify(data) });
+  }
+
+  async deleteWikiPage(id: string): Promise<void> {
+    await this.fetch(`/api/wiki/${id}`, { method: "DELETE" });
   }
 }

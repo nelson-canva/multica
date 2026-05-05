@@ -79,7 +79,10 @@
     "./utils": "./utils.ts",
     "./constants/*": "./constants/*.ts",
     "./platform": "./platform/index.ts",
-    "./analytics": "./analytics/index.ts"
+    "./analytics": "./analytics/index.ts",
+    "./wiki": "./wiki/index.ts",
+    "./wiki/queries": "./wiki/queries.ts",
+    "./wiki/mutations": "./wiki/mutations.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "catalog:",

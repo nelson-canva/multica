@@ -64,7 +64,10 @@ export type WSEventType =
   | "invitation:created"
   | "invitation:accepted"
   | "invitation:declined"
-  | "invitation:revoked";
+  | "invitation:revoked"
+  | "wiki_page:created"
+  | "wiki_page:updated"
+  | "wiki_page:deleted";
 
 export interface WSMessage<T = unknown> {
   type: WSEventType;

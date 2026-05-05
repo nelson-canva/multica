@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 import { IssueDetailPage } from "./pages/issue-detail-page";
+import { WikiDetailDesktopPage } from "./pages/wiki-detail-page";
 import { ProjectDetailPage } from "./pages/project-detail-page";
 import { AutopilotDetailPage } from "./pages/autopilot-detail-page";
 import { SkillDetailPage } from "./pages/skill-detail-page";
@@ -17,6 +18,7 @@ import { ProjectsPage } from "@multica/views/projects/components";
 import { AutopilotsPage } from "@multica/views/autopilots/components";
 import { MyIssuesPage } from "@multica/views/my-issues";
 import { SkillsPage } from "@multica/views/skills";
+import { WikiListPage } from "@multica/views/wiki";
 import { DesktopRuntimesPage } from "./components/desktop-runtimes-page";
 import { AgentsPage } from "@multica/views/agents";
 import { InboxPage } from "@multica/views/inbox";
@@ -135,6 +137,12 @@ export const appRoutes: RouteObject[] = [
             path: "agents/:id",
             element: <AgentDetailPage />,
             handle: { title: "Agent" },
+          },
+          { path: "wiki", element: <WikiListPage />, handle: { title: "Wiki" } },
+          {
+            path: "wiki/:id",
+            element: <WikiDetailDesktopPage />,
+            handle: { title: "Wiki" },
           },
           { path: "inbox", element: <InboxPage />, handle: { title: "Inbox" } },
           {

@@ -462,6 +462,19 @@ type Workspace struct {
 	IssueCounter int32              `json:"issue_counter"`
 }
 
+type WikiPage struct {
+	ID             pgtype.UUID        `json:"id"`
+	WorkspaceID    pgtype.UUID        `json:"workspace_id"`
+	Title          string             `json:"title"`
+	Content        string             `json:"content"`
+	CreatorID      pgtype.UUID        `json:"creator_id"`
+	CreatorType    string             `json:"creator_type"`
+	LastEditorID   pgtype.UUID        `json:"last_editor_id"`
+	LastEditorType pgtype.Text        `json:"last_editor_type"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+}
+
 type WorkspaceInvitation struct {
 	ID            pgtype.UUID        `json:"id"`
 	WorkspaceID   pgtype.UUID        `json:"workspace_id"`

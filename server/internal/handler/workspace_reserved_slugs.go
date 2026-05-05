@@ -64,6 +64,7 @@ var reservedSlugs = map[string]bool{
 	// Dashboard / workspace route segments
 	"issues":     true,
 	"projects":   true,
+	"wiki":       true,
 	"autopilots": true,
 	"agents":     true,
 	"inbox":      true,

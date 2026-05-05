@@ -32,6 +32,8 @@ function workspaceScoped(slug: string) {
     runtimeDetail: (id: string) => `${ws}/runtimes/${encode(id)}`,
     skills: () => `${ws}/skills`,
     skillDetail: (id: string) => `${ws}/skills/${encode(id)}`,
+    wiki: () => `${ws}/wiki`,
+    wikiDetail: (id: string) => `${ws}/wiki/${encode(id)}`,
     settings: () => `${ws}/settings`,
   };
 }

@@ -503,6 +503,17 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				r.Get("/", h.GetNotificationPreferences)
 				r.Put("/", h.UpdateNotificationPreferences)
 			})
+
+			// Wiki
+			r.Route("/api/wiki", func(r chi.Router) {
+				r.Get("/", h.ListWikiPages)
+				r.Post("/", h.CreateWikiPage)
+				r.Route("/{id}", func(r chi.Router) {
+					r.Get("/", h.GetWikiPage)
+					r.Put("/", h.UpdateWikiPage)
+					r.Delete("/", h.DeleteWikiPage)
+				})
+			})
 		})
 	})
 
